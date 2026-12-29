@@ -1,0 +1,433 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Later voor je kind</title>
+<meta name="claude:search" content="Nederlandse rekenhulp voor ouders die geld opzij willen zetten voor hun kind. Je vult een doel, een leeftijd en een maandbedrag in en ziet wat sparen, beleggen en goud opleveren, met een tegenvaller erbij. Met korte uitleg per route, drie vragen om te kiezen en de regels voor schenken en box 3. Ook bekend als kindvermogen, spaarplan of vermogensopbouw voor kinderen.">
+<style>
+.pm{margin:6px 0 0;padding:0;list-style:none} .pm li{margin:4px 0;padding-left:54px;text-indent:-54px} .pm b{display:inline-block;width:54px;text-indent:0}
+.vraag{margin:16px 0 4px;font-weight:600}
+#geenjs{display:block}
+:root{
+  --inkt:#16202e; --zacht:#4a5668; --lijn:#d5dae2; --vlak:#f3f4f7; --wit:#fff;
+  --sparen:#0072B2; --beleggen:#009E73; --goud:#E69F00; --letop:#D55E00; --kop:#16202e;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--vlak);color:var(--inkt);font:17px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+header{background:var(--kop);color:#fff;padding:28px 20px 24px}
+header .in,main{max-width:680px;margin:0 auto}
+header h1{margin:0 0 6px;font-size:30px;line-height:1.15;letter-spacing:-.01em}
+header p{margin:0;color:#d7deea}
+main{padding:14px 12px 60px}
+section{background:var(--wit);border:1px solid var(--lijn);border-radius:14px;padding:18px 16px;margin:14px 0}
+h2{margin:0 0 4px;font-size:21px;line-height:1.25;display:flex;gap:10px;align-items:center}
+h2 .nr{flex:none;width:30px;height:30px;border-radius:50%;background:var(--kop);color:#fff;font-size:16px;display:grid;place-items:center}
+h3{margin:18px 0 6px;font-size:18px}
+p{margin:8px 0}
+.uitleg{color:var(--zacht);margin:0 0 12px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label small{font-weight:400;color:var(--zacht);display:block}
+input[type=text]{width:100%;font:inherit;padding:11px 12px;border:2px solid #8a94a6;border-radius:10px;background:#fff;color:var(--inkt);min-height:48px}
+input[type=text]:focus,button:focus-visible,summary:focus-visible,input[type=range]:focus-visible{outline:3px solid #0072B2;outline-offset:2px}
+.veld{position:relative}
+.veld .voor{position:absolute;left:12px;top:11px;color:var(--zacht)}
+.veld.euro input{padding-left:30px}
+.veld .na{position:absolute;right:12px;top:11px;color:var(--zacht)}
+.twee{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+button{font:inherit;cursor:pointer;min-height:44px;border-radius:999px;border:2px solid var(--kop);background:#fff;color:var(--kop);padding:8px 16px;font-weight:600}
+button.aan{background:var(--kop);color:#fff}
+button.stil{border-color:#8a94a6;font-weight:500}
+.rij{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.uit{background:var(--vlak);border-radius:12px;padding:12px 14px;margin:12px 0}
+.uit strong.groot{font-size:26px;line-height:1.2;display:block}
+.route{border:1px solid var(--lijn);border-left-width:8px;border-radius:12px;padding:12px 14px;margin:12px 0}
+.route.sparen{border-left-color:var(--sparen)} .route.beleggen{border-left-color:var(--beleggen)} .route.goud{border-left-color:var(--goud)}
+.route h3{margin:0 0 2px}
+.br{margin:10px 0 0}
+.br .kop{display:flex;justify-content:space-between;gap:10px}
+.br .kop b{white-space:nowrap}
+.baan{position:relative;height:18px;background:#e6e9ef;border-radius:5px;margin-top:3px}
+.baan .bar{height:100%;border-radius:5px;min-width:3px}
+.sparen .bar{background:var(--sparen)} .beleggen .bar{background:var(--beleggen)} .goud .bar{background:var(--goud)}
+.baan .doel{position:absolute;top:-4px;bottom:-4px;width:3px;background:#000}
+.legenda{font-size:15px;color:var(--zacht);margin-top:8px}
+.legenda i{display:inline-block;width:3px;height:14px;background:#000;vertical-align:-2px;margin-right:6px}
+.oordeel{margin-top:10px;font-weight:600}
+.letop{border-left:6px solid var(--letop);background:#fdf1e9;border-radius:8px;padding:10px 12px;margin:12px 0}
+.letop b:first-child{color:#9a3f00}
+ul.lijst{list-style:none;padding:0;margin:8px 0}
+ul.lijst li{padding:10px 0;border-top:1px solid var(--lijn)}
+ul.lijst li:first-child{border-top:0}
+ul.lijst .r{display:flex;justify-content:space-between;gap:10px}
+ul.lijst .r b{white-space:nowrap}
+ul.lijst small{color:var(--zacht);display:block}
+input[type=range]{width:100%;height:44px;accent-color:var(--kop)}
+details{margin:12px 0;border:1px solid var(--lijn);border-radius:10px;padding:0 12px}
+summary{cursor:pointer;font-weight:600;padding:12px 0;min-height:44px}
+ol.stappen{padding-left:22px;margin:8px 0} ol.stappen li{margin:8px 0}
+a{color:#005a8c}
+.bron{font-size:15px;color:var(--zacht)}
+footer{max-width:680px;margin:0 auto;padding:0 16px 40px;color:var(--zacht);font-size:15px}
+@media (min-width:600px){main{padding:20px 16px 60px} section{padding:22px}}
+@media print{body{background:#fff} button,input[type=range],details:not([open]){display:none} section{break-inside:avoid;border-color:#999}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>Later voor je kind</h1>
+  <p>Geld opzij zetten voor je kind. Eerst lees je welke drie routes er zijn. Daarna reken je in zes stappen uit wat bij jullie past. Wat je invult, blijft op je eigen telefoon.</p>
+</div></header>
+
+<main>
+<div class="letop" id="geenjs"><b>Doen de knoppen niets?</b> Dan kijk je naar een voorvertoning. De pagina rekent daar niet. Open de link in Safari of Chrome, dan werkt alles.</div>
+
+<section>
+  <h2>De drie routes in het kort</h2>
+  <p class="uitleg">Er zijn drie manieren om geld voor later te laten groeien. Een mix kan ook.</p>
+  <div class="route sparen"><h3>Sparen</h3>
+    <div>Je zet geld op een spaarrekening bij een bank. Je krijgt rente.</div>
+    <ul class="pm"><li><b>Plus</b>Het bedrag daalt niet. Tot €&nbsp;100.000 per persoon per bank is het beschermd.</li>
+    <li><b>Min</b>De rente is nu lager dan de prijsstijging. Je koopt er later dus minder mee.</li></ul></div>
+  <div class="route beleggen"><h3>Beleggen</h3>
+    <div>Je koopt kleine stukjes van heel veel bedrijven tegelijk. Dat kan met een indexfonds. Verdienen die bedrijven geld, dan groeit jouw geld mee.</div>
+    <ul class="pm"><li><b>Plus</b>Over lange tijd groeide dit harder dan sparen. Sinds eind 2000 gemiddeld 6,64% per jaar.</li>
+    <li><b>Min</b>De waarde gaat op en neer. De grootste daling was 53,6% en duurde van 2001 tot 2009.</li></ul></div>
+  <div class="route goud"><h3>Goud</h3>
+    <div>Je koopt goud en laat het bewaren. Of je koopt een fonds dat de goudprijs volgt.</div>
+    <ul class="pm"><li><b>Plus</b>Sinds eind 2000 steeg goud gemiddeld 9,86% per jaar.</li>
+    <li><b>Min</b>Goud geeft geen rente en geen winstuitkering. Je verdient alleen als de prijs stijgt. Na 1980 stond de prijs in dollars 26 jaar lager.</li></ul></div>
+  <p>Hieronder reken je uit wat elke route jullie oplevert.</p>
+</section>
+
+<section aria-label="Kinderen">
+  <b>Voor wie reken je?</b>
+  <div class="rij" id="kinderen"></div>
+</section>
+
+<section>
+  <h2><span class="nr">1</span>Het doel</h2>
+  <p class="uitleg">Waar wil je dat je kind straks op kan rekenen? Denk aan studie, rijbewijs of een eerste huis. Vul het bedrag in van nu.</p>
+  <label for="f-naam">Naam <small>Mag ook leeg blijven</small></label>
+  <input type="text" id="f-naam" autocomplete="off">
+  <div class="twee">
+    <div><label for="f-leeftijd">Leeftijd nu</label><div class="veld"><input type="text" inputmode="numeric" id="f-leeftijd"><span class="na">jaar</span></div></div>
+    <div><label for="f-doelleeftijd">Geld nodig op</label><div class="veld"><input type="text" inputmode="numeric" id="f-doelleeftijd"><span class="na">jaar</span></div></div>
+  </div>
+  <label for="f-doel">Doelbedrag <small>In euro's van nu</small></label>
+  <div class="veld euro"><span class="voor">€</span><input type="text" inputmode="numeric" id="f-doel"></div>
+  <div class="rij" id="snel">
+    <button type="button" class="stil" data-doel="10000">€ 10.000</button>
+    <button type="button" class="stil" data-doel="25000">€ 25.000</button>
+    <button type="button" class="stil" data-doel="50000">€ 50.000</button>
+    <button type="button" class="stil" data-doel="100000">€ 100.000</button>
+  </div>
+  <div class="twee">
+    <div><label for="f-start">Al gespaard</label><div class="veld euro"><span class="voor">€</span><input type="text" inputmode="numeric" id="f-start"></div></div>
+    <div><label for="f-pm">Nu per maand</label><div class="veld euro"><span class="voor">€</span><input type="text" inputmode="numeric" id="f-pm"></div></div>
+  </div>
+</section>
+
+<section>
+  <h2><span class="nr">2</span>Alles wordt duurder</h2>
+  <p class="uitleg">Prijzen stijgen elk jaar een beetje. Met hetzelfde geld koop je later dus minder. Dat heet koopkracht. Daarom rekenen we je doel om naar de prijzen van straks.</p>
+  <div id="uit2"></div>
+  <label for="f-infl">Prijsstijging per jaar <small>Gemiddeld 2,3% per jaar over 2006 tot en met 2025 (CBS)</small></label>
+  <div class="veld"><input type="text" inputmode="decimal" id="f-infl"><span class="na">%</span></div>
+</section>
+
+<section>
+  <h2><span class="nr">3</span>Drie routes naast elkaar</h2>
+  <p class="uitleg">Dit levert elke route op, met wat je nu hebt en nu per maand inlegt. Hoe langer de balk, hoe meer geld. Bij beleggen en goud zie je drie balken: het gaat tegen, het gaat gewoon, het gaat mee.</p>
+  <div id="uit3"></div>
+  <div class="letop"><b>Let op.</b> De meting begint eind 2000. Goud stond toen laag. Voor aandelen begon toen een daling die tot 2009 duurde. Een andere startdatum geeft andere cijfers. In dollars zakte goud na januari 1980 met 62%. Pas in mei 2006 stond het weer boven die top. Niemand weet wat de komende jaren brengen.</div>
+  <details>
+    <summary>Zelf de cijfers aanpassen</summary>
+    <label for="r-sparen">Sparen, rente per jaar <small>Voorbeeld. Vul de rente van je eigen bank in</small></label>
+    <div class="veld"><input type="text" inputmode="decimal" id="r-sparen"><span class="na">%</span></div>
+    <h3>Beleggen</h3>
+    <div class="twee">
+      <div><label for="r-bel-g">Gewoon</label><div class="veld"><input type="text" inputmode="decimal" id="r-bel-g"><span class="na">%</span></div></div>
+      <div><label for="r-bel-goed">Meevaller</label><div class="veld"><input type="text" inputmode="decimal" id="r-bel-goed"><span class="na">%</span></div></div>
+      <div><label for="r-bel-drop">Daling bij tegenvaller</label><div class="veld"><input type="text" inputmode="decimal" id="r-bel-drop"><span class="na">%</span></div></div>
+      <div><label for="r-bel-kosten">Kosten per jaar</label><div class="veld"><input type="text" inputmode="decimal" id="r-bel-kosten"><span class="na">%</span></div></div>
+    </div>
+    <h3>Goud</h3>
+    <div class="twee">
+      <div><label for="r-goud-g">Gewoon</label><div class="veld"><input type="text" inputmode="decimal" id="r-goud-g"><span class="na">%</span></div></div>
+      <div><label for="r-goud-goed">Meevaller</label><div class="veld"><input type="text" inputmode="decimal" id="r-goud-goed"><span class="na">%</span></div></div>
+      <div><label for="r-goud-drop">Daling bij tegenvaller</label><div class="veld"><input type="text" inputmode="decimal" id="r-goud-drop"><span class="na">%</span></div></div>
+      <div><label for="r-goud-kosten">Kosten per jaar</label><div class="veld"><input type="text" inputmode="decimal" id="r-goud-kosten"><span class="na">%</span></div></div>
+    </div>
+    <p class="bron">De kosten van 0,5% zijn een voorbeeld. Kijk bij je aanbieder wat je echt betaalt.</p>
+    <p><button type="button" class="stil" id="terug">Zet de cijfers terug</button></p>
+  </details>
+</section>
+
+<section>
+  <h2><span class="nr">4</span>Welke route past bij jullie?</h2>
+  <p class="uitleg">Drie vragen. Het Nibud noemt ze bij de keuze tussen sparen en beleggen.</p>
+  <p class="vraag">1. Hoe lang kunnen jullie het geld missen?</p>
+  <div id="hulp-tijd"></div>
+  <p class="vraag" id="v-buffer">2. Hebben jullie een buffer voor onverwachte kosten?</p>
+  <div class="rij" id="hulp-buffer" role="group" aria-labelledby="v-buffer">
+    <button type="button" data-v="ja">Ja</button>
+    <button type="button" data-v="nee">Nee, nog niet</button>
+  </div>
+  <p class="vraag" id="v-risico">3. Het bedrag staat een paar jaar de helft lager. Wat doen jullie?</p>
+  <div class="rij" id="hulp-risico" role="group" aria-labelledby="v-risico">
+    <button type="button" data-v="laten">We laten het staan</button>
+    <button type="button" data-v="niet">Dat willen we niet</button>
+  </div>
+  <div id="uit-hulp"></div>
+  <p class="bron">Dit is geen persoonlijk advies. Dat mag alleen een adviseur met een vergunning van de AFM geven. Meer lezen: <a href="https://www.nibud.nl/onderwerpen/sparen/beleggen/" target="_blank" rel="noopener">Nibud, verantwoord beleggen</a>.</p>
+</section>
+
+<section>
+  <h2><span class="nr">5</span>Wat wachten kost</h2>
+  <p class="uitleg">Je begint later met inleggen. Wat je al hebt, staat zolang stil.</p>
+  <b>Reken met deze route</b>
+  <div class="rij" id="routekeuze">
+    <button type="button" data-route="sparen">Sparen</button>
+    <button type="button" data-route="beleggen">Beleggen</button>
+    <button type="button" data-route="goud">Goud</button>
+  </div>
+  <div id="uit4"></div>
+</section>
+
+<section>
+  <h2><span class="nr">6</span>Jouw maandbedrag</h2>
+  <p class="uitleg">Dit heb je per maand nodig om je doel te halen, als het gewoon gaat.</p>
+  <div id="uit5a"></div>
+  <h3>Speel met je maandbedrag</h3>
+  <label for="schuif" id="schuiflabel">Per maand</label>
+  <input type="range" id="schuif" min="0" max="1000" step="5">
+  <div id="uit5b"></div>
+  <div id="uit5c"></div>
+  <p><button type="button" id="print">Print of bewaar als pdf</button></p>
+</section>
+
+<section>
+  <h2>De regels in Nederland</h2>
+  <p class="uitleg">Bedragen voor 2027. Ze veranderen elk jaar.</p>
+  <h3>Op wiens naam?</h3>
+  <p><b>Op je eigen naam.</b> Jij houdt de regie. Je geeft het later, wanneer jij dat wilt.</p>
+  <p><b>Op naam van je kind.</b> Het geld is dan van je kind. Jij beheert het tot je kind 18 is. Daarna beslist je kind zelf. Terughalen kan niet.</p>
+  <h3>Belastingvrij schenken</h3>
+  <p>Zet je geld op naam van je kind, dan is dat een schenking.</p>
+  <ul class="lijst">
+    <li><div class="r"><span>Ouders aan hun kind, per jaar</span><b>€ 7.088</b></div><small>In 2026 was dat € 6.908. Ouders tellen samen als één schenker.</small></li>
+    <li><div class="r"><span>Opa, oma en anderen, per jaar</span><b>€ 2.841</b></div><small>In 2026 was dat € 2.769. Opa en oma tellen samen als ze partners zijn.</small></li>
+  </ul>
+  <p>Blijf je onder dat bedrag? Dan betaalt je kind geen belasting en hoeft er geen aangifte.</p>
+  <h3>Box 3</h3>
+  <p>Het vermogen van je minderjarige kind geef je op in je eigen aangifte. Het telt dus bij jouw vermogen.</p>
+  <ul class="lijst">
+    <li><div class="r"><span>Vrij van belasting, per persoon</span><b>€ 60.280</b></div><small>In 2026 was dat € 59.357.</small></li>
+    <li><div class="r"><span>Met fiscale partner samen</span><b>€ 120.560</b></div><small>In 2026 was dat € 118.714.</small></li>
+  </ul>
+  <h3>Spaargeld bij een bank</h3>
+  <p>Geld op een spaarrekening of betaalrekening is beschermd tot € 100.000 per persoon per bank.</p>
+</section>
+
+<section>
+  <h2>Zo begin je</h2>
+  <ol class="stappen">
+    <li><b>Kies op wiens naam.</b> Zie de regels hierboven.</li>
+    <li><b>Kies een route.</b> Stap 4 helpt daarbij. Een mix kan ook. Hoe korter de tijd, hoe harder een daling aankomt.</li>
+    <li><b>Vergelijk drie aanbieders.</b> Kijk naar de kosten per jaar, de kleinste inleg en of automatisch inleggen kan. Check de vergunning in het <a href="https://www.afm.nl/nl-nl/sector/registers" target="_blank" rel="noopener">register van de AFM</a>.</li>
+    <li><b>Zet een automatische overboeking klaar.</b> Op de dag na je salaris.</li>
+    <li><b>Kijk één keer per jaar.</b> Klopt het maandbedrag nog met je doel?</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Waar de cijfers vandaan komen</h2>
+  <ul class="lijst bron">
+    <li><b>Prijsstijging.</b> CBS, jaarmutatie consumentenprijsindex, 2006 tot en met 2025. Het gemiddelde is zelf uitgerekend. <a href="https://www.cbs.nl/nl-nl/cijfers/detail/70936ned" target="_blank" rel="noopener">CBS</a></li>
+    <li><b>Sparen.</b> Gemiddeld rond 1,3% in 2026 op vrij opneembaar spaargeld, volgens Raisin met cijfers van DNB. <a href="https://www.dnb.nl/statistieken/dashboards/spaargeld-huishoudens" target="_blank" rel="noopener">DNB</a></li>
+    <li><b>Beleggen.</b> Wereldwijde aandelen, MSCI World in euro met dividend, stand 30 november 2026. Sinds eind 2000 gemiddeld 6,64% per jaar. De laatste 10 jaar 12,14% per jaar. Grootste daling 53,6%, van mei 2001 tot maart 2009. <a href="https://www.msci.com/documents/10199/255599/msci-world-index-eur-net.pdf" target="_blank" rel="noopener">MSCI</a></li>
+    <li><b>Goud.</b> Maandprijs van de Wereldbank, omgerekend met de eurokoers van de ECB, tot en met november 2026. Zelf uitgerekend. Sinds december 2000 gemiddeld 9,86% per jaar. De laatste 10 jaar 11,66% per jaar. Grootste daling 34,3%, van september 2012 tot december 2013. Pas in september 2019 stond goud weer boven die top. <a href="https://www.worldbank.org/en/research/commodity-markets" target="_blank" rel="noopener">Wereldbank</a>, <a href="https://data.ecb.europa.eu/data/datasets/EXR/EXR.M.USD.EUR.SP00.A" target="_blank" rel="noopener">ECB</a></li>
+    <li><b>Kiezen tussen sparen en beleggen.</b> Eerst een buffer, beleggen alleen met geld dat je kunt missen. Goud geeft geen rente of dividend en schommelt meer dan aandelen. <a href="https://www.nibud.nl/onderwerpen/sparen/beleggen/" target="_blank" rel="noopener">Nibud</a></li>
+    <li><b>Schenken.</b> <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/schenken/content/hoeveel-mag-ik-mijn-kind-belastingvrij-schenken" target="_blank" rel="noopener">Belastingdienst</a> voor 2026. <a href="https://www.sra.nl/nieuws/000000/2026/12/tariefgrens-en-vrijstellingen-schenk--en-erfbelasting-2027" target="_blank" rel="noopener">SRA</a> voor 2027, bericht van 21 december 2026.</li>
+    <li><b>Box 3.</b> <a href="https://www.belastingdienst.nl/wps/wcm/connect/nl/box-3/content/heffingsvrij-vermogen" target="_blank" rel="noopener">Belastingdienst, heffingsvrij vermogen</a> en <a href="https://www.belastingdienst.nl/wps/wcm/connect/fisin/fisin2027/bezittingen_en_schulden_box_3_" target="_blank" rel="noopener">vermogen van minderjarige kinderen</a>.</li>
+    <li><b>Op naam van je kind.</b> <a href="https://www.consumentenbond.nl/sparen/kinderspaarrekening" target="_blank" rel="noopener">Consumentenbond</a> en <a href="https://www.rabobank.nl/particulieren/sparen/voor-kinderen/sparen-op-naam-van-je-kind" target="_blank" rel="noopener">Rabobank</a>.</li>
+    <li><b>Bescherming spaargeld.</b> <a href="https://www.dnb.nl/betrouwbare-financiele-sector/nederlandse-depositogarantie/tot-welk-bedrag-is-mijn-geld-beschermd/" target="_blank" rel="noopener">DNB</a></li>
+  </ul>
+</section>
+</main>
+
+<footer>
+  <p><b>Dit is een rekenhulp, geen financieel advies.</b> Cijfers uit het verleden zeggen niets zeker over de toekomst. Met beleggen en met goud kun je geld verliezen. Kosten en belasting zijn voor iedereen anders.</p>
+  <p>Cijfers bijgewerkt op 29 december 2026.</p>
+</footer>
+
+<script id="reken">
+function mnd(r){return Math.pow(1+r,1/12)-1}
+function factor(r,n){var m=mnd(r);return m===0?n:(Math.pow(1+m,n)-1)/m}
+function eind(start,pm,r,jaren){var n=Math.round(jaren*12);if(n<=0)return start;return start*Math.pow(1+mnd(r),n)+pm*factor(r,n)}
+function nodig(doel,start,r,jaren){var n=Math.round(jaren*12);if(n<=0)return 0;return Math.max(0,(doel-start*Math.pow(1+mnd(r),n))/factor(r,n))}
+function straks(bedrag,infl,jaren){return bedrag*Math.pow(1+infl,jaren)}
+function jarenVan(k){return Math.max(1,k.doelLeeftijd-k.leeftijd)}
+function tarief(c,naam){
+  if(naam==='sparen')return{g:c.sparen/100,goed:c.sparen/100,drop:0};
+  var x=c[naam];return{g:(x.g-x.kosten)/100,goed:(x.goed-x.kosten)/100,drop:x.drop/100};
+}
+function route(k,c,naam){
+  var t=tarief(c,naam),j=jarenVan(k),g=eind(k.start,k.pm,t.g,j);
+  return{gewoon:g,goed:eind(k.start,k.pm,t.goed,j),slecht:g*(1-t.drop)};
+}
+function wachten(k,c,naam,w){
+  var t=tarief(c,naam),j=jarenVan(k),nu=eind(k.start,k.pm,t.g,j),later=eind(k.start,k.pm,t.g,j-w);
+  return{eind:later,kost:nu-later,extra:Math.max(0,nodig(nu,k.start,t.g,j-w)-k.pm)};
+}
+</script>
+<script>
+(function(){
+var STD={infl:2.3,sparen:1.3,beleggen:{g:6.64,goed:12.14,drop:53.6,kosten:0.5},goud:{g:9.86,goed:11.66,drop:34.3,kosten:0.5}};
+var NAMEN={sparen:'Sparen',beleggen:'Beleggen',goud:'Goud'};
+var SLEUTEL='later-voor-je-kind-1';
+function kopie(o){return JSON.parse(JSON.stringify(o))}
+function nieuwKind(){return{naam:'',leeftijd:4,doelLeeftijd:18,doel:25000,start:1000,pm:50}}
+var S={kids:[nieuwKind()],cur:0,route:'beleggen',c:kopie(STD)};
+try{var oud=JSON.parse(localStorage.getItem(SLEUTEL));if(oud&&oud.kids&&oud.kids.length&&oud.c){S=oud;if(S.cur>=S.kids.length)S.cur=0}}catch(e){}
+if(!S.hulp)S.hulp={buffer:'',risico:''};
+function bewaar(){try{localStorage.setItem(SLEUTEL,JSON.stringify(S))}catch(e){}}
+$('geenjs').style.display='none';
+try{if(window.self!==window.top)$('print').style.display='none'}catch(e){$('print').style.display='none'}
+function hulp(j){
+  var h=S.hulp;
+  if(!h.buffer||!h.risico)return{route:'',tekst:'<div class="uit">Kies bij vraag 2 en 3 een antwoord. Dan zie je hier wat bij jullie past.</div>'};
+  if(h.buffer==='nee')return{route:'sparen',tekst:'<div class="uit"><strong class="groot">Eerst een buffer</strong>Het Nibud zegt: bouw eerst een buffer op. Beleg alleen met geld dat je kunt missen. Sparen is dan de eerste stap. Staat de buffer er, kijk dan opnieuw.</div>'};
+  if(j<=5)return{route:'sparen',tekst:'<div class="uit"><strong class="groot">Sparen ligt voor de hand</strong>Jullie hebben het geld over '+j+' jaar nodig. Dat is kort. Daalt de koers vlak voor het einde, dan is er geen tijd om te herstellen. Bij aandelen duurde de grootste daling bijna 8 jaar.</div>'};
+  if(h.risico==='niet')return{route:'sparen',tekst:'<div class="uit"><strong class="groot">Sparen geeft jullie rust</strong>Het bedrag daalt niet. Wel groeit het nu langzamer dan de prijzen, zie stap 2. Een deel beleggen kan ook. Dan schommelt alleen dat deel.</div>'};
+  return{route:'beleggen',tekst:'<div class="uit"><strong class="groot">Beleggen kan bij jullie passen</strong>Jullie hebben een buffer, '+j+' jaar de tijd en laten een daling staan. Kijk in stap 3 naar de tegenvaller. Kunnen jullie daarmee leven? Goud kan ook. Het geeft geen rente of winstuitkering en schommelt meer dan aandelen (Nibud). Een mix kan ook.</div>'};
+}
+function $(id){return document.getElementById(id)}
+var nf=new Intl.NumberFormat('nl-NL',{maximumFractionDigits:0});
+function eur(x){return '€\u00a0'+nf.format(Math.round(x))}
+function pct(x){return String(Math.round(x*100)/100).replace('.',',')}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function leesEuro(v){var n=parseFloat(String(v).replace(/[^\d,]/g,'').replace(',','.'));return isFinite(n)?n:0}
+function leesPct(v){var n=parseFloat(String(v).replace(/[^\d,.\-]/g,'').replace(',','.'));return isFinite(n)?n:0}
+function leesHeel(v,min,max){var n=parseInt(String(v).replace(/\D/g,''),10);if(!isFinite(n))n=min;return Math.min(max,Math.max(min,n))}
+function kind(){return S.kids[S.cur]}
+function naamVan(k,i){return k.naam.trim()||('Kind '+(i+1))}
+
+function tekenKinderen(){
+  var h='';
+  S.kids.forEach(function(k,i){h+='<button type="button" data-i="'+i+'" class="'+(i===S.cur?'aan':'')+'" aria-pressed="'+(i===S.cur)+'">'+esc(naamVan(k,i))+'</button>'});
+  h+='<button type="button" class="stil" data-nieuw="1">+ Kind erbij</button>';
+  if(S.kids.length>1)h+='<button type="button" class="stil" data-weg="1">Dit kind weghalen</button>';
+  $('kinderen').innerHTML=h;
+}
+function vulVelden(){
+  var k=kind();
+  $('f-naam').value=k.naam;$('f-leeftijd').value=k.leeftijd;$('f-doelleeftijd').value=k.doelLeeftijd;
+  $('f-doel').value=nf.format(k.doel);$('f-start').value=nf.format(k.start);$('f-pm').value=nf.format(k.pm);
+  $('schuif').value=Math.min(1000,k.pm);
+  $('f-infl').value=pct(S.c.infl);$('r-sparen').value=pct(S.c.sparen);
+  ['beleggen','goud'].forEach(function(r){var p=r==='beleggen'?'r-bel-':'r-goud-';
+    $(p+'g').value=pct(S.c[r].g);$(p+'goed').value=pct(S.c[r].goed);$(p+'drop').value=pct(S.c[r].drop);$(p+'kosten').value=pct(S.c[r].kosten)});
+}
+function balk(label,waarde,max,doel){
+  var w=Math.max(0,Math.min(100,waarde/max*100)),d=Math.min(100,doel/max*100);
+  return '<div class="br"><div class="kop"><span>'+label+'</span><b>'+eur(waarde)+'</b></div><div class="baan"><div class="bar" style="width:'+w.toFixed(1)+'%"></div><i class="doel" style="left:calc('+d.toFixed(1)+'% - 1px)"></i></div></div>';
+}
+function oordeel(waarde,doel,metGewoon){
+  var p=doel>0?Math.round(waarde/doel*100):100;
+  if(waarde>=doel)return (metGewoon?'Gaat het gewoon, dan haal je je doel.':'Je haalt je doel.')+' Je houdt '+eur(waarde-doel)+' over.';
+  return (metGewoon?'Gaat het gewoon, dan kom je op ':'Je komt op ')+p+'% van je doel. Je komt '+eur(doel-waarde)+' tekort.';
+}
+function teken(){
+  var k=kind(),c=S.c,j=jarenVan(k),i=c.infl/100,doel=straks(k.doel,i,j),wie=esc(naamVan(k,S.cur));
+  // stap 2
+  var sp=eind(1000,0,c.sparen/100,j);
+  $('uit2').innerHTML='<div class="uit">Over '+j+' jaar is '+wie+' '+(k.leeftijd+j)+'. Wat nu '+eur(k.doel)+' kost, kost dan ongeveer<strong class="groot">'+eur(doel)+'</strong>Dat is je echte doel.</div>'
+    +'<ul class="lijst"><li><div class="r"><span>€ 1.000 in een oude sok is dan nog waard</span><b>'+eur(1000/Math.pow(1+i,j))+'</b></div></li>'
+    +'<li><div class="r"><span>€ 1.000 op een spaarrekening met '+pct(c.sparen)+'% is dan waard</span><b>'+eur(sp/Math.pow(1+i,j))+'</b></div><small>Op de rekening staat dan '+eur(sp)+'. Je koopt er minder mee dan nu.</small></li></ul>';
+  // stap 3
+  var R={sparen:route(k,c,'sparen'),beleggen:route(k,c,'beleggen'),goud:route(k,c,'goud')};
+  var max=Math.max(doel,R.sparen.gewoon,R.beleggen.goed,R.goud.goed)*1.02,h='';
+  h+='<div class="route sparen"><h3>Sparen</h3><div>'+pct(c.sparen)+'% rente per jaar. Geen koers die kan dalen. De rente kan wel veranderen.</div>'+balk('Uitkomst',R.sparen.gewoon,max,doel)+'<div class="oordeel">'+oordeel(R.sparen.gewoon,doel,false)+'</div></div>';
+  [['beleggen','Wereldwijd in aandelen, bijvoorbeeld met een indexfonds.'],['goud','Goud dat je koopt en laat bewaren.']].forEach(function(x){
+    var r=x[0],v=R[r],t=c[r];
+    h+='<div class="route '+r+'"><h3>'+NAMEN[r]+'</h3><div>'+x[1]+'</div>'
+      +balk('Tegenvaller',v.slecht,max,doel)+balk('Gewoon',v.gewoon,max,doel)+balk('Meevaller',v.goed,max,doel)
+      +'<div class="oordeel">'+oordeel(v.gewoon,doel,true)+'</div>'
+      +'<div class="bron">Gewoon is '+pct(t.g)+'% per jaar, het gemiddelde sinds eind 2000. Meevaller is '+pct(t.goed)+'%, de laatste 10 jaar. Tegenvaller is gewoon, met vlak voor het einde een daling van '+pct(t.drop)+'%. Dat was de grootste daling sinds eind 2000. Kosten van '+pct(t.kosten)+'% per jaar gaan eraf.</div></div>';
+  });
+  h+='<div class="legenda"><i></i>De zwarte streep is je doel van '+eur(doel)+'.</div>';
+  $('uit3').innerHTML=h;
+  // snelknoppen en keuzehulp
+  Array.prototype.forEach.call($('snel').children,function(b){var a=+b.getAttribute('data-doel')===k.doel;b.className='stil'+(a?' aan':'');b.setAttribute('aria-pressed',a)});
+  $('hulp-tijd').innerHTML='<div>Nog <b>'+j+' jaar</b>, tot '+wie+' '+(k.leeftijd+j)+' is. Dat komt uit stap 1.</div>';
+  ['buffer','risico'].forEach(function(q){Array.prototype.forEach.call($('hulp-'+q).children,function(b){var a=b.getAttribute('data-v')===S.hulp[q];b.className=a?'aan':'';b.setAttribute('aria-pressed',a)})});
+  var hu=hulp(j);
+  $('uit-hulp').innerHTML=hu.tekst+(hu.route?'<p class="bron">Stap 5 en 6 rekenen nu met '+NAMEN[S.route].toLowerCase()+'. Je kunt dat daar zelf aanpassen.</p>':'');
+  // stap 5
+  var rk=S.route,nu=R[rk].gewoon,l='<ul class="lijst"><li><div class="r"><span>Je begint nu</span><b>'+eur(nu)+'</b></div></li>';
+  [1,3,5].forEach(function(w){if(w<j){var x=wachten(k,c,rk,w);
+    l+='<li><div class="r"><span>Je begint over '+w+' jaar</span><b>'+eur(x.eind)+'</b></div><small>Dat scheelt '+eur(x.kost)+'. Inhalen kost '+eur(x.extra)+' per maand extra.</small></li>'}});
+  l+='</ul>';
+  $('uit4').innerHTML=l;
+  Array.prototype.forEach.call($('routekeuze').children,function(b){var a=b.getAttribute('data-route')===rk;b.className=a?'aan':'';b.setAttribute('aria-pressed',a)});
+  // stap 6
+  var n5='<ul class="lijst">';
+  ['sparen','beleggen','goud'].forEach(function(r){n5+='<li><div class="r"><span>'+NAMEN[r]+'</span><b>'+eur(nodig(doel,k.start,tarief(c,r).g,j))+' per maand</b></div></li>'});
+  $('uit5a').innerHTML=n5+'</ul>';
+  $('schuiflabel').textContent='Per maand voor '+naamVan(k,S.cur)+': '+eur(k.pm);
+  var over=nu-doel;
+  $('uit5b').innerHTML='<div class="uit">Met '+eur(k.pm)+' per maand en de route '+NAMEN[rk].toLowerCase()+' heb je na '+j+' jaar<strong class="groot">'+eur(nu)+'</strong>'
+    +(over>=0?'Dat is '+eur(over)+' boven je doel.':'Dat is '+eur(-over)+' onder je doel.')+' Zelf ingelegd: '+eur(k.start+k.pm*j*12)+'.</div>';
+  var t='';
+  if(S.kids.length>1){var sNu=0,sNod=0;t='<h3>Alle kinderen samen</h3><ul class="lijst">';
+    S.kids.forEach(function(q,ix){var jq=jarenVan(q),dq=straks(q.doel,i,jq),nq=nodig(dq,q.start,tarief(c,rk).g,jq);sNu+=q.pm;sNod+=nq;
+      t+='<li><div class="r"><span>'+esc(naamVan(q,ix))+'</span><b>'+eur(nq)+' nodig</b></div><small>Nu '+eur(q.pm)+' per maand. Doel '+eur(dq)+' over '+jq+' jaar.</small></li>'});
+    t+='<li><div class="r"><span><b>Samen</b></span><b>'+eur(sNod)+' nodig</b></div><small>Nu samen '+eur(sNu)+' per maand. Gerekend met de route '+NAMEN[rk].toLowerCase()+'.</small></li></ul>'}
+  $('uit5c').innerHTML=t;
+  bewaar();
+}
+function alles(){tekenKinderen();vulVelden();teken()}
+
+$('kinderen').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  if(b.hasAttribute('data-nieuw')){S.kids.push(nieuwKind());S.cur=S.kids.length-1}
+  else if(b.hasAttribute('data-weg')){S.kids.splice(S.cur,1);S.cur=0}
+  else S.cur=+b.getAttribute('data-i');
+  alles()});
+$('snel').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;kind().doel=+b.getAttribute('data-doel');$('f-doel').value=nf.format(kind().doel);teken()});
+$('routekeuze').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S.route=b.getAttribute('data-route');teken()});
+['buffer','risico'].forEach(function(q){$('hulp-'+q).addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;
+  S.hulp[q]=b.getAttribute('data-v');var r=hulp(jarenVan(kind())).route;if(r)S.route=r;teken()})});
+$('terug').addEventListener('click',function(){S.c=kopie(STD);vulVelden();teken()});
+$('print').addEventListener('click',function(){window.print()});
+$('schuif').addEventListener('input',function(){kind().pm=+this.value;$('f-pm').value=nf.format(kind().pm);teken()});
+
+var velden={
+  'f-naam':function(v){kind().naam=v;tekenKinderen()},
+  'f-leeftijd':function(v){kind().leeftijd=leesHeel(v,0,39)},
+  'f-doelleeftijd':function(v){kind().doelLeeftijd=leesHeel(v,1,40)},
+  'f-doel':function(v){kind().doel=leesEuro(v)},
+  'f-start':function(v){kind().start=leesEuro(v)},
+  'f-pm':function(v){kind().pm=leesEuro(v);$('schuif').value=Math.min(1000,kind().pm)},
+  'f-infl':function(v){S.c.infl=leesPct(v)},
+  'r-sparen':function(v){S.c.sparen=leesPct(v)},
+  'r-bel-g':function(v){S.c.beleggen.g=leesPct(v)},'r-bel-goed':function(v){S.c.beleggen.goed=leesPct(v)},
+  'r-bel-drop':function(v){S.c.beleggen.drop=Math.min(100,Math.max(0,leesPct(v)))},'r-bel-kosten':function(v){S.c.beleggen.kosten=leesPct(v)},
+  'r-goud-g':function(v){S.c.goud.g=leesPct(v)},'r-goud-goed':function(v){S.c.goud.goed=leesPct(v)},
+  'r-goud-drop':function(v){S.c.goud.drop=Math.min(100,Math.max(0,leesPct(v)))},'r-goud-kosten':function(v){S.c.goud.kosten=leesPct(v)}
+};
+Object.keys(velden).forEach(function(id){
+  $(id).addEventListener('input',function(){velden[id](this.value);teken()});
+  $(id).addEventListener('blur',function(){var k=kind();if(k.doelLeeftijd<=k.leeftijd){k.doelLeeftijd=k.leeftijd+1;teken()}vulVelden()});
+});
+var hot=window.claude&&window.claude.hot;
+function goed(d){return d&&d.kids&&d.kids.length&&d.c}
+if(hot&&hot.snapshot)hot.snapshot(function(){return S});
+alles();
+if(hot&&hot.ready)hot.ready(function(d){if(goed(d)){S=d;if(!S.hulp)S.hulp={buffer:'',risico:''};if(S.cur>=S.kids.length)S.cur=0;alles()}});
+})();
+</script>
+</body>
+</html>
